@@ -243,8 +243,6 @@ fn (mut lexer Lexer) next() !Token {
 		kind = .str
 		s := ch
 		ch = (*lexer.text)[lexer.pos]
-		lexer.pos++
-		lexer.col++
 		if ch != s {
 			for ch != s {
 				if lexer.pos == lexer.text.len {
@@ -259,10 +257,10 @@ fn (mut lexer Lexer) next() !Token {
 					ch = (*lexer.text)[lexer.pos]
 				}
 			}
-			// eat the closing quote
-			lexer.pos++
-			lexer.col++
 		}
+		// eat the closing quote
+		lexer.pos++
+		lexer.col++
 	} else if ch.is_digit() || ch == `-` {
 		kind = .int
 		lexer.pos++
@@ -365,7 +363,6 @@ fn (mut parser Parser) parse_value(tolerant ?bool) !ValueT {
 				if parsed_value := parser.parse_value(tolerant) {
 					l << parsed_value
 				} else {
-					println('running skip')
 					if l.len == idx + 1 {
 						l.pop()
 					}
